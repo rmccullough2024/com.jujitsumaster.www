@@ -4,7 +4,7 @@ DanTor Ryu JuJitsu / MMA — Founded by Professor Daniel Torres, 10th Degree Jud
 
 This site introduces Professor Torres, his 50+ years in martial arts, and the system he teaches. The published site uses a scroll-driven training sequence. A separate dojo and photo-mosaic prototype is in review for iPhone and desktop.
 
-[Visit jujitsumaster.com](https://jujitsumaster.com/)
+[Visit www.jujitsumaster.com](https://www.jujitsumaster.com/)
 
 ## Local preview
 

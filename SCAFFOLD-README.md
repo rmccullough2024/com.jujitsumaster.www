@@ -4,10 +4,10 @@
 
 ## Open the preview
 
-The `site/` directory is a static, dependency-free website. Run the following from the folder containing `site/`, then open http://127.0.0.1:8000/:
+The repo root is a static, dependency-free website. Run the following from the repo root, then open http://127.0.0.1:8000/:
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+python3 -m http.server 8000 --bind 127.0.0.1 --directory .
 ```
 
 On Windows use `py` instead of `python3`. A physical iPhone test needs a reachable private preview, not the PC’s loopback address. Use an approved private device preview with only the staged demo assets; never put original photo uploads into the preview folder. Test while scrolling and rotating the device, then repeat with iOS **Reduce Motion** enabled.
@@ -20,7 +20,7 @@ On Windows use `py` instead of `python3`. A physical iPhone test needs a reachab
 - Canonical, Open Graph and X card fields reference the verified www domain. Social preview: `assets/social/dantor-ryu-og-v1.jpg` (JPEG, 1200×630). WebSite, WebPage, Organization and Person JSON-LD tie visible copy to meaningful entities. No fabricated reviews, phone, identity profiles or extra location claims.
 - The page is `noindex, nofollow`. The included sitemap already names the intended public canonical URL, for use **after launch**. The staging `robots.txt` intentionally lets a crawler see noindex; it does not secure the preview. Keep review files behind access control and unpublished.
 - Search and AI discovery start with clear, verifiable visible copy, static links, and consistent metadata. No special AI-discovery schema or ranking guarantee. [Google guidance](https://developers.google.com/search/docs/appearance/ai-features) · [Open Graph protocol](https://ogp.me/) · [Schema.org](https://schema.org/).
-- GTM is off. `site/assets/js/analytics.js` is an optional, **unloaded** adapter. It needs the approved GTM container ID and a real consent implementation before importing it in the homepage. With Basic Consent Mode, the adapter starts the audited container only after an analytics grant; ads remain denied. Verify decline, later grant, withdrawal, tag-level checks, cookies, and disclosures with the approved container and consent tool. No tags, cookies, analytics, remote scripts, or form posts are triggered by the preview. [Google tag and consent setup](https://developers.google.com/tag-platform/security/guides/consent).
+- GTM is off. `assets/js/analytics.js` is an optional, **unloaded** adapter. It needs the approved GTM container ID and a real consent implementation before importing it in the homepage. With Basic Consent Mode, the adapter starts the audited container only after an analytics grant; ads remain denied. Verify decline, later grant, withdrawal, tag-level checks, cookies, and disclosures with the approved container and consent tool. No tags, cookies, analytics, remote scripts, or form posts are triggered by the preview. [Google tag and consent setup](https://developers.google.com/tag-platform/security/guides/consent).
 
 ## Before pushing or publishing
 

@@ -1,0 +1,3 @@
+# Private review build. Keep the HTML noindex directive; this file is not access control.
+User-agent: *
+Allow: /

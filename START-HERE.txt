@@ -1,0 +1,27 @@
+JUJITSUMASTER.COM | PRIVATE WORKING SCAFFOLD
+December 2, 2026
+
+1. Extract the entire ZIP. Keep the site folder together.
+2. To preview in Edge or Chrome, open site/index.html. If the browser blocks
+   local files, open a terminal in the extracted folder and run:
+     py -m http.server 8000 --bind 127.0.0.1 --directory site
+   Then open http://127.0.0.1:8000/ and stop the server when finished.
+3. Open review/Social-Preview-Comparison.jpg for the two social cards. The
+   Mosaic card is wired into the home page; the Training Mat version is optional.
+4. Read the scaffold notes before preparing a branch or release. Do not copy
+   the whole ZIP into GitHub Pages. This build has not been published.
+
+The prototype keeps v12's scene, transition and gallery interactions. The draft
+site adds plain-text founder, program and training information, alongside the
+interactive experience. The included photographs are review/demo material.
+Before any public release, confirm the photo rights, replacement photo batch,
+training details and content; test on a physical iPhone; and approve the
+indexing and analytics settings. No Google Tag Manager container is active.
+
+For the first iPhone pass: hold the phone in portrait. Scroll slowly through
+the portrait handoff and make sure the face holds position and size during
+the fade. Pinch off-center, pan, open and close a tile, and zoom out. Check
+that closing returns to the same place and that the portrait lines up before
+the dojo returns. Try the Programs and Train With Us links. Repeat with
+Reduce Motion enabled. This is still a real-device check, not something the
+mobile-width desktop test can replace.

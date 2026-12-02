@@ -4,7 +4,7 @@
 
 ## Open the preview
 
-The repo root is a static, dependency-free website. Run the following from the repo root, then open http://127.0.0.1:8000/:
+The repo root is a static, dependency-free website. Run the following from the repo root, then open http://127.0.0.1:8000/preview.html (index.html is the temporary "Under construction" page):
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory .

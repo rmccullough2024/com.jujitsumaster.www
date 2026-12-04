@@ -33,9 +33,9 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #efb
 .beat{position:absolute;top:46%;width:min(71vw,57rem);transform-origin:center;opacity:0;will-change:transform,opacity}
 .beat.left{left:8%;text-align:left}
 .beat.right{right:8%;text-align:right}
-.beat h1,.beat h2,.portrait-name h2{font-family:Georgia,serif;line-height:.86;font-weight:400;letter-spacing:-.073em;margin:0;text-wrap:balance}
-.beat h1,.beat h2{font-size:clamp(4rem,11vw,11rem)}
-.beat p,.portrait-name p{font-size:clamp(.65rem,1.3vw,.85rem);letter-spacing:.21em;font-weight:650;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
+.beat h1,.beat h2,.beat .hero-display,.portrait-name h2{font-family:Georgia,serif;line-height:.86;font-weight:400;letter-spacing:-.073em;margin:0;text-wrap:balance}
+.beat h1,.beat h2,.beat .hero-display{font-size:clamp(4rem,11vw,11rem)}
+.beat p:not(.hero-display),.portrait-name p{font-size:clamp(.65rem,1.3vw,.85rem);letter-spacing:.21em;font-weight:650;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
 canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;touch-action:pan-y}
 canvas.zoomable{pointer-events:auto;cursor:zoom-in}
 canvas.inspect{cursor:grab}
@@ -65,7 +65,7 @@ body.photo-open{overflow:hidden}
   .wordmark{font-size:.66rem;letter-spacing:.14em;white-space:nowrap;gap:.4rem}
   .beat{width:82vw;top:46%}
   .beat.left{left:7%}.beat.right{right:7%}
-  .beat h1,.beat h2{font-size:clamp(3.4rem,15vw,6rem)}
+  .beat h1,.beat h2,.beat .hero-display{font-size:clamp(3.4rem,15vw,6rem)}
   .portrait-name{left:0;right:0;top:auto;bottom:4.5rem;width:auto;transform:none;text-align:center}
   .portrait-name p{margin:0 0 .4rem}.portrait-name h2{font-size:clamp(1.75rem,7.4vw,3rem)}
   .portrait-name .founder{max-width:min(90vw,37ch);margin:.5rem auto 0}
@@ -101,7 +101,7 @@ body.photo-open{overflow:hidden}
 .story-intro{max-width:48rem;margin:0 0 clamp(18px,4vw,40px)}
 .story-kicker{color:#f0a58b;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 .85rem;display:flex;align-items:center;gap:.7rem}
 .story-kicker::before{content:"";display:block;width:1.5rem;height:2px;background:#d96147}
-.story-intro h2{font-size:clamp(2rem,5.55vw,4.9rem);letter-spacing:-.055em;line-height:.94;max-width:16ch;text-wrap:balance}
+.story-intro :is(h1,h2){font-size:clamp(2rem,5.55vw,4.9rem);letter-spacing:-.055em;line-height:.94;max-width:16ch;text-wrap:balance}
 .story-intro>p:last-child{margin:0;max-width:52ch}
 .story-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.93fr);gap:clamp(12px,2vw,24px);align-items:stretch}
 .site-info .story-card{
@@ -112,7 +112,7 @@ body.photo-open{overflow:hidden}
 }
 .site-info .story-bio{grid-column:span 2;border-color:#b7795d70;background:radial-gradient(ellipse at 0% 0%,#3e2019,transparent 75%),#211813;display:flex;flex-direction:column;justify-content:center;}
 .site-info .story-training{grid-column:span 2}
-.story-card h3{font:400 clamp(1.55rem,3vw,2.65rem)/1.04 Georgia,serif;letter-spacing:-.028em;margin:.4rem 0 .7rem}
+.story-card :is(h2,h3){font:400 clamp(1.55rem,3vw,2.65rem)/1.04 Georgia,serif;letter-spacing:-.028em;margin:.4rem 0 .7rem}
 .story-card p{margin:.4rem 0 0;overflow-wrap:break-word}
 .story-card .story-label{margin:0;color:#f0a58b;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .belt-figure{position:relative;margin:0;border:1px solid #b7795d70;overflow:hidden;border-radius:15px;background:#201813;min-width:0;}
@@ -175,7 +175,7 @@ body.photo-open{overflow:hidden}
 /* Open on the dark wall to the right of Torres, clear of the bright windows. */
 @media(min-width:900px) {
   .opening-beat.left {left:55.5%;right:4.75%;width:auto;text-align:left}
-  .opening-beat h1 {font-size:clamp(4.2rem,8.8vw,10rem)}
+  .opening-beat :is(h1,.hero-display) {font-size:clamp(4.2rem,8.8vw,10rem)}
 }
 
 /* DanTor card concept. Original CSS inspired by Crenspire's Glass UI. */

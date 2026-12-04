@@ -23,6 +23,10 @@ const photoCount = document.querySelector('#photo-count');
 const prevPhoto = document.querySelector('#prev-photo');
 const nextPhoto = document.querySelector('#next-photo');
 let photoIndex;
+const photoSearch = window.previewPhotoSearch;
+const defaultPhotoOrder = photos.map((_, index) => index);
+let galleryOrder = defaultPhotoOrder;
+const selectablePhoto = index => photoSearch?.tileStyle(index) !== 'muted';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const professor = dojo.querySelector('.professor');
 dojo.after(professor);
@@ -259,18 +263,25 @@ function paintMosaic(depth) {
     for (let col = firstX; col <= lastX; col++) {
       const x = left + col * step;
       const y = top + row * step;
-      const image = thumbnails[labels[row * cols + col]];
-      const highlighted = active && focus?.col === col && focus?.row === row;
+      const index = labels[row * cols + col];
+      const image = thumbnails[index];
+      const searchStyle = active ? photoSearch?.tileStyle(index) : null;
+      const highlighted = active && searchStyle !== 'muted' && focus?.col === col && focus?.row === row;
       ctx.drawImage(still, col * cellWidth, row * cellHeight, cellWidth, cellHeight, x, y, unit, unit);
       if (image?.naturalWidth) {
-        ctx.globalAlpha = highlighted ? 1 : ease(split);
+        ctx.globalAlpha = highlighted || searchStyle === 'match' ? 1 : ease(split);
         cropPhoto(image, x, y, unit);
         ctx.globalAlpha = 1;
       }
-      if (highlighted) {
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#f7c691';
-        ctx.strokeRect(x + 1, y + 1, unit - 2, unit - 2);
+      if (searchStyle === 'muted') {
+        ctx.fillStyle = '#110b08b8';
+        ctx.fillRect(x, y, unit, unit);
+      }
+      if (highlighted || searchStyle === 'match') {
+        ctx.lineWidth = highlighted && searchStyle === 'match' ? 3 : 2;
+        ctx.strokeStyle = searchStyle === 'match' ? '#f29158' : '#f7c691';
+        const inset = searchStyle === 'match' ? 1.5 : 1;
+        ctx.strokeRect(x + inset, y + inset, unit - 2 * inset, unit - 2 * inset);
         ctx.lineWidth = 1;
       }
     }
@@ -283,6 +294,7 @@ function render(now) {
   current = clamp(window.scrollY / scrollRange());
   if (current <= zoomStart) pan = {x:0,y:0};
   brand.toggleAttribute('data-mosaic-nav', current >= .765);
+  photoSearch?.setLocation(current >= .795 && window.scrollY <= scrollRange() + 1, false);
   const redraw = frameDirty || current !== lastDepth;
   frameDirty = false;
   lastDepth = current;
@@ -402,19 +414,23 @@ function tileAt(x, y) {
   if (offX - col * layout.step >= layout.unit || offY - row * layout.step >= layout.unit) return;
   return {col,row};
 }
-function showPhoto(index) {
-  if (index < 0 || index >= photos.length || index === photoIndex) return;
-  photoIndex = index;
+function showPhoto(position) {
+  const index = galleryOrder[position];
+  if (index === undefined || position === photoIndex) return;
+  photoIndex = position;
   detail.src = photos[index];
-  photoCount.textContent = `${String(index + 1).padStart(2, '0')} / ${photos.length}`;
-  prevPhoto.setAttribute('aria-disabled', String(index === 0));
-  nextPhoto.setAttribute('aria-disabled', String(index === photos.length - 1));
+  photoCount.textContent = `${String(position + 1).padStart(2, '0')} / ${galleryOrder.length}`;
+  prevPhoto.setAttribute('aria-disabled', String(position === 0));
+  nextPhoto.setAttribute('aria-disabled', String(position === galleryOrder.length - 1));
 }
 function openPhoto(index, trigger) {
-  if (dialog.open || !photos[index]) return;
+  if (dialog.open || !photos[index] || !selectablePhoto(index)) return;
+  const matches = photoSearch?.galleryOrder();
+  galleryOrder = matches ?? defaultPhotoOrder;
   opener = trigger;
   photoScrollY = window.scrollY;
-  showPhoto(index);
+  photoIndex = undefined;
+  showPhoto(galleryOrder.indexOf(index));
   document.body.classList.add('photo-open');
   dialog.showModal();
 }
@@ -485,7 +501,18 @@ canvas.addEventListener('keydown', event => {
     return;
   }
   event.preventDefault();
-  selected = {col:clamp(selected.col + offset[0], 0, cols - 1),row:clamp(selected.row + offset[1], 0, rows - 1)};
+  let col = selected.col + offset[0];
+  let row = selected.row + offset[1];
+  while (col >= 0 && col < cols && row >= 0 && row < rows && !selectablePhoto(labels[row * cols + col])) {
+    col += offset[0];
+    row += offset[1];
+  }
+  if (col < 0 || col >= cols || row < 0 || row >= rows) {
+    if (photoSearch?.tileStyle(labels[selected.row * cols + selected.col])) return;
+    col = clamp(col, 0, cols - 1);
+    row = clamp(row, 0, rows - 1);
+  }
+  selected = {col,row};
   pan = {x:((selected.col + .5) / cols - .5) * layout.step / layout.panStep,
     y:((selected.row + .5) / rows - .5) * layout.step / layout.panStep};
   pointed = undefined;
@@ -497,8 +524,10 @@ for (const [index] of photos.entries()) {
   button.addEventListener('click', () => openPhoto(index, button));
   fallback.querySelector('.gallery').append(button);
 }
+photoSearch?.connect(photos, openPhoto, schedule);
 function motionPreference() {
   const plain = reduce.matches || !ctx;
+  photoSearch?.setLocation(false, plain);
   fallback.hidden = !plain;
   portraitStop.id = plain ? '' : 'about';
   fallback.id = plain ? 'about' : '';

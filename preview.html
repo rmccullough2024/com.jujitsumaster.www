@@ -79,6 +79,7 @@
 }</script>
 <noscript><style>.archive-jump,.rail,.scene{display:none!important}.fallback[hidden]{display:none!important}.fallback .gallery,.fallback .gallery-title{display:none!important}</style></noscript>
 <link rel="stylesheet" href="styles.css?v=glass-details-1">
+<link rel="stylesheet" href="assets/preview-search.css?v=1">
 <link rel="icon" type="image/x-icon" sizes="32x32" href="assets/brand/favicon.ico">
 </head>
 <body id="start" class="glass-details">
@@ -90,6 +91,18 @@
     <a class="about-link" href="#founder">About</a>
     <a class="train-link" href="#contact">Train With Us</a>
   </nav>
+  <div id="mosaic-search" class="mosaic-search" role="search" aria-label="Sample photo archive" hidden>
+    <div class="mosaic-search-input">
+      <label class="search-visually-hidden" for="photo-query">Search sample photos</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="photo-query" aria-describedby="photo-search-status" placeholder="Search sample photos" enterkeyhint="search" autocomplete="off" spellcheck="false">
+      <button type="button" data-clear-photo-query aria-label="Clear photo search" hidden>Clear</button>
+    </div>
+    <div class="mosaic-search-feedback">
+      <p id="photo-search-status" role="status" aria-atomic="true"></p>
+      <button type="button" data-view-photo-results hidden>View matches</button>
+    </div>
+  </div>
 </header>
 <main>
   <noscript><div class="fallback"><h1>DanTor Ryu JuJitsu &amp; MMA</h1><p>Explore the training and founder information below.</p></div></noscript>
@@ -184,7 +197,8 @@
     </div>
   </div>
 </dialog>
-<script src="mosaic.js?v=glass-details-1" defer></script>
+<script src="assets/preview-search.js?v=1" defer></script>
+<script src="mosaic.js?v=preview-search-1" defer></script>
 <script>
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const intro = document.querySelector('.story-intro');

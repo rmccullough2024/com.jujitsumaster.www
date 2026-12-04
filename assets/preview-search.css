@@ -1,0 +1,77 @@
+/* Loaded by preview.html only. */
+.mosaic-search {
+  --search-orange:#f29158;
+  display:grid;
+  grid-template-columns:minmax(12rem,19rem) auto;
+  align-items:center;
+  justify-content:end;
+  gap:.6rem;
+  flex:1 0 100%;
+  margin-top:-.2rem;
+  min-width:0;
+}
+.brand:has(>.mosaic-search:not([hidden])) {flex-wrap:wrap}
+.mosaic-search-input {
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  min-width:0;
+  padding-inline:.65rem .2rem;
+  background:#211711ee;
+  border:1px solid #b99b7e9e;
+  border-radius:12px;
+}
+.mosaic-search-input:focus-within {outline:2px solid var(--search-orange);outline-offset:2px}
+.mosaic-search-input svg {
+  width:1.15rem;
+  height:1.15rem;
+  stroke:var(--search-orange);
+  fill:none;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  flex:none;
+}
+.mosaic-search input {
+  min-width:0;
+  min-height:44px;
+  color:inherit;
+  background:none;
+  font:inherit;
+  font-size:1rem;
+  border:0;
+  outline:none;
+  flex:1 1 0;
+}
+.mosaic-search input::placeholder {color:#e0cbb0;opacity:1}
+.mosaic-search input::-webkit-search-cancel-button {-webkit-appearance:none}
+.mosaic-search-feedback {display:flex;align-items:center;gap:.45rem}
+.mosaic-search-feedback p {
+  color:var(--paper);
+  font-size:.82rem;
+  font-weight:550;
+  margin:0;
+  white-space:nowrap;
+}
+.mosaic-search button {
+  min-height:44px;
+  border:none;
+  padding:.2rem .38rem;
+  background:transparent;
+  color:var(--search-orange);
+  font-size:.82rem;
+  text-decoration:underline;
+  text-underline-offset:.22em;
+  touch-action:manipulation;
+}
+.mosaic-search .search-visually-hidden {
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0
+}
+.fallback .mosaic-search {justify-content:start;margin:.8rem 0}
+.fallback .is-photo-match {outline:2px solid #f29158;outline-offset:1px}
+.fallback .is-photo-muted {opacity:.38}
+@media(max-width:650px){
+  .mosaic-search {grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
+  .mosaic-search-feedback {min-height:44px;justify-content:space-between}
+  .fallback .mosaic-search {justify-content:stretch}
+}

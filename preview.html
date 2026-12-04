@@ -78,7 +78,7 @@
   ]
 }</script>
 <noscript><style>.rail,.scene{display:none!important}.fallback[hidden]{display:none!important}.fallback .gallery,.fallback .gallery-title{display:none!important}</style></noscript>
-<link rel="stylesheet" href="styles.css?v=glass-cards-1">
+<link rel="stylesheet" href="styles.css?v=floating-gallery-1">
 <link rel="icon" type="image/x-icon" sizes="32x32" href="assets/brand/favicon.ico">
 </head>
 <body id="start">
@@ -155,14 +155,29 @@
     </div>
   </div>
 </main>
-<dialog aria-labelledby="photo-title">
-  <div class="dialog-header">
-    <h2 id="photo-title">Training demonstration</h2>
-    <button id="close-photo" type="button" autofocus>Close photo</button>
+<dialog class="photo-viewer" aria-labelledby="photo-title">
+  <div class="photo-media">
+    <img id="detail" alt="Sample photo from the DanTor Ryu training demonstration">
+    <button id="close-photo" type="button" aria-label="Close photo" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
   </div>
-  <img id="detail" alt="Sample photo from the DanTor Ryu training demonstration">
-  <p>Demonstration image from the current site. The archive will have approved photos and captions.</p>
+  <div class="photo-rail">
+    <div class="photo-copy">
+      <p id="photo-count" class="photo-count" role="status" aria-atomic="true"></p>
+      <h2 id="photo-title">Training demonstration</h2>
+      <p class="photo-context">DanTor Ryu · Sample photo</p>
+    </div>
+    <div class="photo-controls" role="group" aria-label="Browse sample photos">
+      <button id="prev-photo" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <button id="next-photo" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
 </dialog>
-<script src="mosaic.js?v=hero-right-review-1" defer></script>
+<script src="mosaic.js?v=floating-gallery-1" defer></script>
 </body>
 </html>

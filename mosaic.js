@@ -502,6 +502,7 @@ function motionPreference() {
   fallback.hidden = !plain;
   portraitStop.id = plain ? '' : 'about';
   fallback.id = plain ? 'about' : '';
+  document.querySelector('.archive-jump').setAttribute('href', plain ? '#sample-gallery' : '#explore-tiles');
   document.querySelector('.about-link').setAttribute('href', '#about');
   rail.hidden = scene.hidden = plain;
   if (plain) brand.removeAttribute('data-mosaic-nav');

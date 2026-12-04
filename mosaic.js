@@ -149,7 +149,7 @@ function paintText(depth) {
     const arrival = i === 0 ? 1 : ease((t + .135) / .105);
     const exit = ease((t - .032) / .088);
     const scale = t < 0 ? mix(.16, 1, clamp((t + .135) / .135)) : 1 + 5.6 * exit ** 1.65;
-    const side = i % 2 === 0 ? -1 : 1;
+    const side = i === 0 && window.matchMedia("(min-width:900px)").matches ? 1 : i % 2 === 0 ? -1 : 1;
     const forward = exit * side * width * .58;
     const approach = (1 - arrival) * side * -width * .31;
     beat.style.opacity = String(arrival * (1 - exit ** 1.5));

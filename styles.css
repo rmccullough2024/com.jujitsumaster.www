@@ -171,3 +171,9 @@ body.photo-open{overflow:hidden}
 }
 
 #portrait-follow {justify-content:flex-start}
+
+/* Open on the dark wall to the right of Torres, clear of the bright windows. */
+@media(min-width:900px) {
+  .opening-beat.left {left:55.5%;right:4.75%;width:auto;text-align:left}
+  .opening-beat h1 {font-size:clamp(4.2rem,8.8vw,10rem)}
+}

@@ -1,4 +1,4 @@
-:root{--ink:#14100d;--paper:#fbf0da;--muted:#e0cbb0;--red:#cc432c}
+:root{--ink:#14100d;--paper:#fbf0da;--muted:#e0cbb0;--red:#cc432c;--link-accent:#da4b34}
 *{box-sizing:border-box}
 html{background:var(--ink)}
 body{margin:0;color:var(--paper);font:1rem/1.5 system-ui,sans-serif}
@@ -21,7 +21,10 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #efb
 .brand nav{display:flex;align-items:center;gap:clamp(.45rem,2.5vw,2rem)}
 .brand nav a{display:inline-flex;min-height:44px;align-items:center;white-space:nowrap;font-size:clamp(.64rem,1.2vw,.92rem);font-weight:650;letter-spacing:.05em;text-decoration:none;text-transform:uppercase}
 .brand nav a:hover{text-decoration:underline;text-underline-offset:.3em}
-.brand .train-link{border:1px solid #d0b29391;padding-inline:clamp(.45rem,1.5vw,1rem)}
+.brand .train-link{position:relative;border:0;padding-inline:0;text-decoration:none}
+.brand .train-link::after{content:"";position:absolute;inset:auto 0 calc(50% - .82em);height:1px;background:var(--link-accent)}
+.brand .train-link:hover{text-decoration:none}
+.brand .train-link:hover::after{background:#f79377}
 .site-info{position:relative;z-index:3;background:var(--ink)}
 .site-info section{max-width:68rem;margin:auto;padding:5rem clamp(1.2rem,7vw,7rem);scroll-margin-top:4.75rem}
 .site-info section+section{border-top:1px solid #95755864;min-height:calc(100svh - 4.75rem)}
@@ -142,3 +145,29 @@ body.photo-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.brand::before{transition:none}}
 .scene>.professor{transform:none;pointer-events:none;max-width:none}
 .scene>.professor[hidden]{display:none!important}
+
+/* Portrait reveal social link */
+#portrait-follow{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:.52rem;
+  width:fit-content;max-width:100%;min-height:44px;margin-top:.46rem;padding:.2rem 0;
+  color:var(--paper);background:none;border:0;
+  font-size:.92rem;font-weight:650;line-height:1.2;text-decoration:none;
+}
+#portrait-follow .ig-mark{display:grid;place-items:center;width:1.42rem;height:1.42rem;flex:0 0 1.42rem;perspective:100px}
+#portrait-follow .ig-glyph{width:100%;height:100%;display:block;animation:ig-turn 12s linear infinite;animation-play-state:running}
+#portrait-follow .ig-handle{position:relative;display:block;padding:.2rem 0 .36rem}
+#portrait-follow .ig-handle::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--link-accent)}
+#portrait-follow:hover .ig-handle::after{background:#f79377}
+@keyframes ig-turn{from{transform:rotateY(0turn)}to{transform:rotateY(1turn)}}
+@media(prefers-reduced-motion:reduce){#portrait-follow .ig-glyph{animation:none}}
+@media(max-width:680px){#portrait-follow{margin:.38rem auto 0}.portrait-name{bottom:4.6rem}}
+
+/* Match the Train With Us and Instagram accents without changing the copy layout. */
+.mastery-kicker {position:relative;width:fit-content;max-width:100%}
+.mastery-kicker::after {
+  content:"";position:absolute;left:0;right:0;bottom:-.4em;height:2px;
+  background:linear-gradient(90deg,var(--link-accent) 0%,var(--link-accent) 18%,transparent 100%);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+
+#portrait-follow {justify-content:flex-start}

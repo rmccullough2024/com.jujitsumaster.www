@@ -19,6 +19,10 @@ const ctx = canvas.getContext('2d');
 const fallback = document.querySelector('.fallback');
 const dialog = document.querySelector('dialog');
 const detail = document.querySelector('#detail');
+const photoCount = document.querySelector('#photo-count');
+const prevPhoto = document.querySelector('#prev-photo');
+const nextPhoto = document.querySelector('#next-photo');
+let photoIndex;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const professor = dojo.querySelector('.professor');
 dojo.after(professor);
@@ -389,16 +393,30 @@ function tileAt(x, y) {
   if (offX - col * layout.step >= layout.unit || offY - row * layout.step >= layout.unit) return;
   return {col,row};
 }
+function showPhoto(index) {
+  if (index < 0 || index >= photos.length || index === photoIndex) return;
+  photoIndex = index;
+  detail.src = photos[index];
+  photoCount.textContent = `${String(index + 1).padStart(2, '0')} / ${photos.length}`;
+  prevPhoto.setAttribute('aria-disabled', String(index === 0));
+  nextPhoto.setAttribute('aria-disabled', String(index === photos.length - 1));
+}
 function openPhoto(index, trigger) {
   if (dialog.open || !photos[index]) return;
   opener = trigger;
   photoScrollY = window.scrollY;
-  document.querySelector('#photo-title').textContent = `Training demonstration · Sample ${index + 1}`;
-  detail.src = photos[index];
+  showPhoto(index);
   document.body.classList.add('photo-open');
   dialog.showModal();
 }
 document.querySelector('#close-photo').addEventListener('click', () => dialog.close());
+prevPhoto.addEventListener('click', () => showPhoto(photoIndex - 1));
+nextPhoto.addEventListener('click', () => showPhoto(photoIndex + 1));
+dialog.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+});
 dialog.addEventListener('close', () => {
   document.body.classList.remove('photo-open');
   opener?.focus({preventScroll:true});

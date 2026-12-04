@@ -11,6 +11,7 @@ const dojo = document.querySelector('.dojo');
 const motionToggle = document.querySelector('.motion-toggle');
 const beats = [...document.querySelectorAll('.beat')];
 const nameplate = document.querySelector('.portrait-name');
+const portraitFollow = document.getElementById('portrait-follow');
 const progressBar = document.querySelector('.progress span');
 const hint = document.querySelector('#hint');
 const canvas = document.querySelector('#mosaic');
@@ -276,6 +277,11 @@ function render(now) {
   if (!redraw) return;
   if (current >= .52) warmThumbnails();
   motionToggle.hidden = current >= .075;
+  if (portraitFollow) {
+    const followOpacity = ease((current - .557) / .033) * (1 - ease((current - .663) / .052));
+    portraitFollow.hidden = followOpacity < .025;
+    portraitFollow.style.opacity = String(followOpacity);
+  }
   paintText(current);
   paintMosaic(current);
   progressBar.style.transform = `scaleX(${current})`;

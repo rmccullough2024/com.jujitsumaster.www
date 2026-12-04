@@ -135,7 +135,14 @@ function paintDojo(depth, now) {
   professor.style.top = (height / 2 + figureAnchorY * zoom - shiftY * height / 2 - figureHeight) + 'px';
   // Keep a clean foreground until the portrait is ready; avoid dissolving it twice with the plate.
   professor.style.opacity = String(1 - (still.complete && still.naturalWidth ? ease((depth - .573) / .013) : 0));
-  dojo.style.transform = `translate(${shiftX * width / 2}px,${-shiftY * height / 2}px) scale(${zoom})`;
+  // Use the same camera crop inside a viewport-sized layer. Scaling the
+  // entire layer by the portrait zoom leaves a large off-screen surface.
+  const plateWidth = width * coverX * zoom;
+  const plateHeight = height * coverY * zoom;
+  const plateLeft = (width - plateWidth + shiftX * width) / 2;
+  const plateTop = (height - plateHeight - shiftY * height) / 2;
+  dojo.style.backgroundSize = `${plateWidth}px ${plateHeight}px`;
+  dojo.style.backgroundPosition = `${plateLeft}px ${plateTop}px`;
 
   if (!idlePaused && idleWeight > 0 && !document.hidden) {
     if (idleTime !== undefined) idlePhase += Math.min(now - idleTime, 50) * (2 * Math.PI / 7100);
@@ -156,8 +163,10 @@ function paintText(depth) {
     const side = i === 0 && window.matchMedia("(min-width:900px)").matches ? 1 : i % 2 === 0 ? -1 : 1;
     const forward = exit * side * width * .58;
     const approach = (1 - arrival) * side * -width * .31;
-    beat.style.opacity = String(arrival * (1 - exit ** 1.5));
-    beat.style.transform = `translate3d(${forward + approach}px,-50%,0) scale(${scale})`;
+    const opacity = arrival * (1 - exit ** 1.5);
+    beat.style.opacity = String(opacity);
+    // Don't retain enlarged composited text after it has left the scene.
+    beat.style.transform = opacity === 0 ? 'none' : `translate(${forward + approach}px,-50%) scale(${scale})`;
   });
 }
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 390" role="img" aria-labelledby="title desc">
+<title id="title">Professor Torres’s red belt</title>
+<desc id="desc">Illustration of a tied red belt with exactly ten white stripes across the end on the viewer’s right. The other end is plain red.</desc>
+<defs>
+  <linearGradient id="red" x2="1" y2=".82" gradientUnits="objectBoundingBox">
+    <stop stop-color="#571218"/><stop offset=".27" stop-color="#aa292e"/><stop offset=".67" stop-color="#ce4043"/><stop offset="1" stop-color="#7e1b23"/>
+  </linearGradient>
+  <linearGradient id="back" x2="0" y2="1">
+    <stop stop-color="#681217"/><stop offset=".65" stop-color="#a9242a"/><stop offset="1" stop-color="#62151b"/>
+  </linearGradient>
+  <linearGradient id="knot" x2=".77" y2="1">
+    <stop stop-color="#ed5a53"/><stop offset=".55" stop-color="#b73132"/><stop offset="1" stop-color="#69151e"/>
+  </linearGradient>
+  <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path d="M0 .5H4M.5 2.5H3" stroke="#ffd4b2" stroke-width=".6" opacity=".21"/>
+    <path d="M1 0V4" stroke="#240506" stroke-width=".55" opacity=".28"/>
+  </pattern>
+  <clipPath id="stripe-edge"><path d="M208 141 C244 132 265 149 269 186 C273 224 281 269 294 330 L242 342 C235 285 224 235 216 204 C210 185 202 169 192 164 Z"/></clipPath>
+</defs>
+<g stroke="#4e1217" stroke-width="2.5" stroke-linejoin="round">
+  <path d="M43 110 C115 134 261 147 349 108 Q357 105 357 116 L357 145 Q357 153 351 157 C259 194 132 182 46 155 Q40 153 41 145Z" fill="url(#back)"/>
+  <path d="M43 110 C115 134 261 147 349 108 Q357 105 357 116 L357 145 Q357 153 351 157 C259 194 132 182 46 155 Q40 153 41 145Z" fill="url(#weave)" stroke="none"/>
+  <path d="M184 143 C153 134 132 150 124 182 C116 221 100 285 83 327 Q108 337 134 341 C147 288 153 232 164 200 Q170 179 207 164Z" fill="url(#red)"/>
+  <path d="M184 143 C153 134 132 150 124 182 C116 221 100 285 83 327 Q108 337 134 341 C147 288 153 232 164 200 Q170 179 207 164Z" fill="url(#weave)" stroke="none"/>
+  <path d="M208 141 C244 132 265 149 269 186 C273 224 281 269 294 330 L242 342 C235 285 224 235 216 204 C210 185 202 169 192 164 Z" fill="url(#red)"/>
+  <g id="white-rank-stripes" clip-path="url(#stripe-edge)" fill="#fff7ec" stroke="none">
+  <path data-rank-stripe="1" d="M188 206 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="2" d="M188 219 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="3" d="M188 232 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="4" d="M188 245 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="5" d="M188 258 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="6" d="M188 271 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="7" d="M188 284 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="8" d="M188 297 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="9" d="M188 310 l122 -16 v8 l-122 16 Z"/>
+<path data-rank-stripe="10" d="M188 323 l122 -16 v8 l-122 16 Z"/>
+  </g>
+  <path d="M208 141 C244 132 265 149 269 186 C273 224 281 269 294 330 L242 342 C235 285 224 235 216 204 C210 185 202 169 192 164 Z" fill="url(#weave)" stroke="none"/>
+  <path d="M137 153 Q170 126 208 138 Q238 140 253 158 Q235 169 206 173 Q183 176 153 182Z" fill="url(#knot)"/>
+  <path d="M177 132 Q188 126 214 130 Q232 145 230 161 Q222 175 210 193 Q192 195 178 180 Q176 157 177 132Z" fill="url(#knot)"/>
+  <path d="M177 132 Q188 126 214 130 Q232 145 230 161 Q222 175 210 193 Q192 195 178 180 Q176 157 177 132Z" fill="url(#weave)" stroke="none"/>
+</g>
+<g fill="none" stroke="#f77a67" opacity=".64" stroke-width="1.05" stroke-dasharray="3 2.4">
+ <path d="M49 116 Q113 143 175 141 M234 146 Q302 139 350 114 M49 149 Q85 164 124 166 M277 168 Q324 161 351 150"/>
+ <path d="M143 156 Q129 174 125 202 Q111 280 90 325 M151 190 Q139 272 130 335 M88 325 Q107 332 131 336"/>
+ <path d="M219 175 Q234 210 246 335 M256 169 Q267 211 287 327 M247 336 L288 326"/>
+ <path d="M183 134 Q180 161 184 177 Q193 186 206 188 M214 134 Q229 145 225 160"/>
+</g>
+</svg>

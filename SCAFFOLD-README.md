@@ -30,3 +30,10 @@ On Windows use `py` instead of `python3`. A physical iPhone test needs a reachab
 4. Use a fresh release branch and review an exact diff from GitHub `main`; preserve the current Pages CNAME, production source and rollback commit. This local scaffold is not yet a PR or a deployment.
 5. When the production copy is approved, remove the **production copy’s** noindex directive and add the canonical sitemap URL in the public `robots.txt`, then confirm the public root, image URL, metadata and schema. Inspect actual search and social previews only after launch; standalone/private builds cannot prove crawler visibility.
 6. Do not enable analytics until Ross approves the container, tracking purposes, tag review, and consent behavior. Do not add a form unless its owner and data handling are settled.
+
+## December 4 preview layout
+
+- `index.html` remains the Under Construction landing page. The current review build is at `/preview.html`. This URL is publicly reachable; noindex is not access control.
+- `preview.html` contains the page structure, copy and existing metadata. `styles.css` handles layout and the navigation fade. `mosaic.js` handles the dojo approach, portrait handoff, canvas and gallery controls. There is no build step.
+- `assets/prototype/` contains the existing demo images. `assets/brand/` contains the approved ICO and the red belt illustration, based on the reference supplied by Ross. The original reference photo is not part of the deployment.
+- The revised visitor card omits unconfirmed hours, address and contact details. The physical iPhone test and production release are separate steps.

@@ -127,7 +127,10 @@ function paintDojo(depth, now) {
   const shiftY = (focusY - subjectY) * walking;
   // Move the entire photograph together so the architecture and figure keep their proportions.
   dojo.style.opacity = String(1 - .93 * handoff);
-  const figureHeight = figureBaseHeight * zoom;
+  // Only the opening figure grows. Return to the registered crop before handoff.
+  const roomForOpeningScale = width >= 900 && viewportAspect >= 4 / 3;
+  const openingPresence = roomForOpeningScale ? 1 + .10 * (1 - ease((depth - .16) / .29)) : 1;
+  const figureHeight = figureBaseHeight * zoom * openingPresence;
   const figureWidth = figureHeight * 931 / 1535;
   professor.style.height = figureHeight + 'px';
   professor.style.width = figureWidth + 'px';

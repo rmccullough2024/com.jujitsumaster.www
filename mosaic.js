@@ -300,6 +300,8 @@ function render(now) {
   }
   paintText(current);
   paintMosaic(current);
+  canvas.tabIndex = layout?.active ? 0 : -1;
+  if (layout?.active) window.dantorTrack?.("mosaic_ready", "mosaic");
   progressBar.style.transform = `scaleX(${current})`;
   const message = current < .48 ? 'Scroll to enter' : current < .69 ? 'Scroll over the portrait or pinch to zoom in' :
     current < .795 ? 'The portrait is made of photographs' : 'Drag to explore · Select a photo · Scroll or pinch to zoom';
@@ -405,13 +407,18 @@ function tileAt(x, y) {
   if (offX - col * layout.step >= layout.unit || offY - row * layout.step >= layout.unit) return;
   return {col,row};
 }
-function showPhoto(index) {
+function showPhoto(index, navigationSource) {
   if (index < 0 || index >= photos.length || index === photoIndex) return;
   photoIndex = index;
   detail.src = photos[index];
+  detail.dataset.imageId = photoAssetId(index);
+  if (navigationSource) window.dantorTrack?.("photo_browse", navigationSource, photoAssetId(index));
   photoCount.textContent = `${String(index + 1).padStart(2, '0')} / ${photos.length}`;
   prevPhoto.setAttribute('aria-disabled', String(index === 0));
   nextPhoto.setAttribute('aria-disabled', String(index === photos.length - 1));
+}
+function photoAssetId(index) {
+  return photos[index]?.match(/(sample-[0-9]{2})\.webp$/)?.[1];
 }
 function openPhoto(index, trigger) {
   if (dialog.open || !photos[index]) return;
@@ -420,16 +427,19 @@ function openPhoto(index, trigger) {
   showPhoto(index);
   document.body.classList.add('photo-open');
   dialog.showModal();
+  window.dantorTrack?.("photo_open", trigger === canvas ? "mosaic" : "sample-photo-grid", photoAssetId(index));
 }
 document.querySelector('#close-photo').addEventListener('click', () => dialog.close());
-prevPhoto.addEventListener('click', () => showPhoto(photoIndex - 1));
-nextPhoto.addEventListener('click', () => showPhoto(photoIndex + 1));
+prevPhoto.addEventListener('click', () => showPhoto(photoIndex - 1, "prev-photo"));
+nextPhoto.addEventListener('click', () => showPhoto(photoIndex + 1, "next-photo"));
 dialog.addEventListener('keydown', event => {
   if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
-  showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1), event.key === 'ArrowLeft' ? 'prev-photo' : 'next-photo');
 });
 dialog.addEventListener('close', () => {
+  window.dantorTrack?.('photo_close', 'photo-viewer', photoAssetId(photoIndex));
+  photoIndex = undefined;
   document.body.classList.remove('photo-open');
   opener?.focus({preventScroll:true});
   if (window.scrollY !== photoScrollY) window.scrollTo(0, photoScrollY);
@@ -472,6 +482,7 @@ function selectCenterTile() {
     row:clamp(Math.floor(rows * (.5 + pan.y * layout.panStep / layout.step)), 0, rows - 1)};
 }
 canvas.addEventListener('focus', () => {
+  if (!layout?.active) return;
   selectCenterTile();
   schedule();
 });
@@ -496,6 +507,8 @@ canvas.addEventListener('keydown', event => {
 });
 for (const [index] of photos.entries()) {
   const button = document.createElement('button');
+  button.id = `gallery-open-${photoAssetId(index)}`;
+  button.type = "button";
   button.textContent = `Sample photo ${index + 1}`;
   button.addEventListener('click', () => openPhoto(index, button));
   fallback.querySelector('.gallery').append(button);
@@ -516,6 +529,8 @@ motionToggle.addEventListener('click', () => {
   idlePaused = !idlePaused;
   idleTime = undefined;
   motionToggle.textContent = idlePaused ? 'Play loop' : 'Pause loop';
+  motionToggle.setAttribute('aria-pressed', String(idlePaused));
+  window.dantorTrack?.(idlePaused ? 'motion_pause' : 'motion_resume', 'portrait-motion-toggle');
   schedule();
 });
 document.addEventListener('visibilitychange',() => {idleTime = undefined; schedule();});
